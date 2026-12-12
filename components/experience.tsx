@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type SVGProps } from "react"
 import { useTheme } from "next-themes"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import {
+  ClaudeAI,
   CSS,
   Docker,
   Expo,
@@ -16,6 +17,7 @@ import {
   Nextjs,
   ReactDark,
   ReactLight,
+  Redux,
   TurborepoDark,
   TurborepoLight,
   TypeScript,
@@ -34,7 +36,7 @@ type ThemeAwareIcon = SvglIcon | { dark: SvglIcon; light: SvglIcon }
 
 type ExperienceTag = {
   name: string
-  icon: ThemeAwareIcon
+  icon?: ThemeAwareIcon
 }
 
 function getThemeIcon(icon: ThemeAwareIcon, isDark: boolean): SvglIcon {
@@ -57,8 +59,16 @@ const experiences: ExperienceItem[] = [
     role: "Software Engineer",
     company: "EPAM Systems",
     icon: Rocket,
-    description: "",
-    tags: [],
+    description:
+      "Develop features for the web check-in platform of a Latin American airline, a high-traffic, customer-facing product. Deliver user stories end to end in a 3-developer Scrum squad within a large multi-team program, from pixel-perfect UI to state management and business logic. Implement and validate components against WCAG guidelines, integrate AI-assisted development (Claude and internal tooling) into the daily workflow, and support QA with AI-assisted test automation in Azure DevOps Test Plans.",
+    tags: [
+      { name: "React", icon: { dark: ReactDark, light: ReactLight } },
+      { name: "TypeScript", icon: TypeScript },
+      { name: "Redux", icon: Redux },
+      { name: "Accessibility (WCAG)" },
+      { name: "Azure DevOps" },
+      { name: "Claude", icon: ClaudeAI },
+    ],
   },
   {
     period: "Feb 2025 – Sep 2026",
@@ -96,7 +106,7 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
-    period: "Feb 2021 – Jun 2022",
+    period: "Feb 2020 – Jun 2022",
     role: "Javascript Developer",
     company: "AETO",
     icon: Briefcase,
@@ -183,13 +193,13 @@ export function Experience() {
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {exp.tags.map((tag) => {
-                      const Icon = getThemeIcon(tag.icon, isDark)
+                      const Icon = tag.icon ? getThemeIcon(tag.icon, isDark) : null
                       return (
                         <span
                           key={tag.name}
                           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground"
                         >
-                          <Icon className="h-3 w-3 shrink-0" />
+                          {Icon && <Icon className="h-3 w-3 shrink-0" />}
                           {tag.name}
                         </span>
                       )
