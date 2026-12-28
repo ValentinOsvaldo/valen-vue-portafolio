@@ -1,4 +1,5 @@
-import { Github, Linkedin, Twitter, Mail } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
+import type { Dictionary } from "@/lib/i18n"
 
 const socials = [
   { label: "GitHub", icon: Github, href: "https://github.com/valentinosvaldo" },
@@ -7,7 +8,7 @@ const socials = [
   { label: "Email", icon: Mail, href: "mailto:ovalentindev@gmail.com" },
 ]
 
-export function Footer() {
+export function Footer({ dict }: { dict: Dictionary["footer"] }) {
   return (
     <footer id="connect" className="border-t border-border px-6 py-16">
       <div className="mx-auto max-w-5xl">
@@ -15,14 +16,13 @@ export function Footer() {
           {/* Contact CTA */}
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-primary">
-              Connect
+              {dict.eyebrow}
             </span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
-              {"Let's build something."}
+              {dict.title}
             </h2>
             <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-              Open to interesting projects, collaborations, and engineering
-              conversations.
+              {dict.intro}
             </p>
           </div>
 

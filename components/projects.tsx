@@ -46,6 +46,7 @@ import {
 import type { LucideIcon } from "lucide-react"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { ThemeIcon, type ThemeAwareIcon } from "@/components/theme-icon"
+import type { Dictionary } from "@/lib/i18n"
 
 type ProjectTag = {
   name: string
@@ -53,45 +54,25 @@ type ProjectTag = {
 }
 
 type ProjectLink = {
-  label: string
+  label: "site" | "app"
   href: string
   icon: LucideIcon
 }
 
 type Project = {
-  title: string
-  badge?: string
-  description: string
   techBadges: ProjectTag[]
   links: ProjectLink[]
   demoCredentials?: string
-  unavailableNote?: string
   icon: LucideIcon
   span: "default" | "wide"
 }
 
 
-const processBadges = [
-  {
-    name: "CI/CD with GitHub Actions",
-    icon: { dark: GitHubDark, light: GitHubLight },
-  },
-  {
-    name: "Automated testing",
-    icon: FlaskConical,
-  },
-  {
-    name: "AI and agents in the dev workflow",
-    icon: Bot,
-  },
-]
+// Labels come from dict.projects.process, in this order.
+const processIcons: ThemeAwareIcon[] = [{ dark: GitHubDark, light: GitHubLight }, FlaskConical, Bot]
 
 const projects: Project[] = [
   {
-    title: "JobTracker",
-    badge: "The biggest project so far",
-    description:
-      "Job search app that combines web scraping with artificial intelligence. A Python/FastAPI scraper (Jobspy) collects job listings, and an AI engine (Gemini) scores how well each listing fits the user's profile. Supports multiple search profiles per user, each with its own scoring.",
     techBadges: [
       { name: "pnpm Workspaces", icon: { dark: PnpmDark, light: PnpmLight } },
       { name: "NestJS", icon: NestJS },
@@ -104,14 +85,10 @@ const projects: Project[] = [
       { name: "Gemini", icon: Gemini },
     ],
     links: [],
-    unavailableNote: "No demo or public repository yet",
     icon: Layers,
     span: "wide",
   },
   {
-    title: "Password Manager",
-    description:
-      "Zero-knowledge password manager: the vault is encrypted in the browser with AES-GCM (Web Crypto) before it ever reaches the server. Includes a password generator, breach checks against Have I Been Pwned, OAuth sign-in, feature flags per environment and English/Spanish UI.",
     techBadges: [
       { name: "React 19", icon: { dark: ReactDark, light: ReactLight } },
       { name: "Vite", icon: Vite },
@@ -122,16 +99,13 @@ const projects: Project[] = [
       { name: "Vitest", icon: Vitest },
     ],
     links: [
-      { label: "Site", href: "https://password-manager-home.vercel.app/", icon: ExternalLink },
-      { label: "App", href: "https://password-manager-valen.vercel.app/", icon: ExternalLink },
+      { label: "site", href: "https://password-manager-home.vercel.app/", icon: ExternalLink },
+      { label: "app", href: "https://password-manager-valen.vercel.app/", icon: ExternalLink },
     ],
     icon: KeyRound,
     span: "default",
   },
   {
-    title: "Regio Ahorro",
-    description:
-      "Personal finance PWA that organizes money by pay cycle: splits each paycheck into fixed expenses, debts, savings goals and free money, and tells you how much you can spend today. Works offline, supports shared expenses, and ships an MCP server so Claude can log expenses by voice.",
     techBadges: [
       { name: "Vue 3", icon: Vue },
       { name: "Vuetify", icon: Vuetify },
@@ -144,15 +118,12 @@ const projects: Project[] = [
       { name: "PWA" },
     ],
     links: [
-      { label: "Site", href: "https://regio-ahorro.vercel.app/", icon: ExternalLink },
+      { label: "site", href: "https://regio-ahorro.vercel.app/", icon: ExternalLink },
     ],
     icon: PiggyBank,
     span: "default",
   },
   {
-    title: "Quoting Tool for Small Businesses",
-    description:
-      "Tool for recording products and services and generating professional, print-ready quotes, built for small businesses.",
     techBadges: [
       { name: "Nuxt 3", icon: Nuxt },
       { name: "Drizzle", icon: { dark: DrizzleORMDark, light: DrizzleORMLight } },
@@ -160,40 +131,39 @@ const projects: Project[] = [
       { name: "Neon", icon: Neon },
     ],
     links: [],
-    unavailableNote: "No demo or repository yet",
     icon: Calculator,
     span: "wide",
   },
 ]
 
-export function Projects() {
+export function Projects({ dict }: { dict: Dictionary["projects"] }) {
   return (
     <section id="work" className="px-6 py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mb-12">
           <span className="font-mono text-xs uppercase tracking-widest text-primary">
-            Selected Work
+            {dict.eyebrow}
           </span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
-            Projects
+            {dict.title}
           </h2>
           <p className="mt-3 max-w-lg text-muted-foreground">
-            A selection of engineering projects focused on performance, reliability, and developer experience.
+            {dict.intro}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
               <Workflow className="h-3.5 w-3.5" />
-              Applied across all of these:
+              {dict.appliedAcross}
             </span>
-            {processBadges.map((badge) => {
+            {processIcons.map((icon, i) => {
               return (
                 <span
-                  key={badge.name}
+                  key={i}
                   className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs text-primary"
                 >
-                  <ThemeIcon icon={badge.icon} className="h-3 w-3 shrink-0" />
-                  {badge.name}
+                  <ThemeIcon icon={icon} className="h-3 w-3 shrink-0" />
+                  {dict.process[i]}
                 </span>
               )
             })}
@@ -201,9 +171,9 @@ export function Projects() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project, index) => (
+          {projects.map((project, index) => { const t = dict.items[index]; return (
             <ScrollReveal
-              key={project.title}
+              key={t.title}
               index={index}
               className={project.span === "wide" ? "md:col-span-2" : ""}
             >
@@ -216,17 +186,17 @@ export function Projects() {
                       <project.icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-lg font-semibold text-foreground">
-                      {project.title}
+                      {t.title}
                     </h3>
-                    {project.badge && (
+                    {t.badge && (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs font-medium text-primary">
                         <Sparkles className="h-3 w-3" />
-                        {project.badge}
+                        {t.badge}
                       </span>
                     )}
                   </div>
                   <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
+                    {t.description}
                   </p>
                 </div>
 
@@ -256,7 +226,7 @@ export function Projects() {
                         className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs font-medium text-foreground transition-[border-color,background-color,color,transform] duration-150 ease-out hover:border-primary/30 hover:bg-border hover:text-primary active:scale-[0.97]"
                       >
                         <link.icon className="h-3.5 w-3.5" />
-                        {link.label}
+                        {dict.linkLabels[link.label]}
                       </a>
                     ))}
                     {project.demoCredentials && (
@@ -265,9 +235,9 @@ export function Projects() {
                         {project.demoCredentials}
                       </span>
                     )}
-                    {project.unavailableNote && (
+                    {t.unavailableNote && (
                       <span className="font-mono text-xs italic text-muted-foreground">
-                        {project.unavailableNote}
+                        {t.unavailableNote}
                       </span>
                     )}
                   </div>
@@ -275,7 +245,7 @@ export function Projects() {
               </div>
             </div>
             </ScrollReveal>
-          ))}
+          )})}
         </div>
       </div>
     </section>
