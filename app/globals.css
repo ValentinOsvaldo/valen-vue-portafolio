@@ -11,21 +11,21 @@
   --card-foreground: #09090b;
   --popover: #ffffff;
   --popover-foreground: #09090b;
-  --primary: #059669;
+  --primary: #047857;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f5;
   --secondary-foreground: #52525b;
   --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #059669;
+  --muted-foreground: #5f5f68;
+  --accent: #047857;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #fef2f2;
   --border: #e4e4e7;
   --input: #e4e4e7;
-  --ring: #059669;
+  --ring: #047857;
   --radius: 0.5rem;
-  --glow: #059669;
+  --glow: #047857;
 }
 
 .dark {
@@ -40,7 +40,7 @@
   --secondary: #18181b;
   --secondary-foreground: #a1a1aa;
   --muted: #18181b;
-  --muted-foreground: #71717a;
+  --muted-foreground: #8e8e98;
   --accent: #34d399;
   --accent-foreground: #09090b;
   --destructive: #ef4444;

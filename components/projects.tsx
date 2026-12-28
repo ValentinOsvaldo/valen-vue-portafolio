@@ -1,7 +1,3 @@
-"use client"
-
-import type { SVGProps } from "react"
-import { useTheme } from "next-themes"
 import {
   DrizzleORMDark,
   DrizzleORMLight,
@@ -49,14 +45,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { ScrollReveal } from "@/components/scroll-reveal"
-
-/** SVGL components: (props: SVGProps<SVGSVGElement>) => JSX.Element */
-type SvglIcon = (props: SVGProps<SVGSVGElement>) => React.JSX.Element
-
-/** Any renderable icon component: an SVGL function component, a lucide-react
- * forwardRef component, or a theme-aware pair of either. */
-type IconComponent = React.ElementType
-type ThemeAwareIcon = IconComponent | { dark: IconComponent; light: IconComponent }
+import { ThemeIcon, type ThemeAwareIcon } from "@/components/theme-icon"
 
 type ProjectTag = {
   name: string
@@ -81,12 +70,6 @@ type Project = {
   span: "default" | "wide"
 }
 
-function getThemeIcon(icon: ThemeAwareIcon, isDark: boolean): IconComponent {
-  if (typeof icon === "object" && "dark" in icon && "light" in icon) {
-    return isDark ? icon.dark : icon.light
-  }
-  return icon
-}
 
 const processBadges = [
   {
@@ -184,9 +167,6 @@ const projects: Project[] = [
 ]
 
 export function Projects() {
-  const { resolvedTheme } = useTheme()
-  const isDark = (resolvedTheme ?? "dark") === "dark"
-
   return (
     <section id="work" className="px-6 py-24">
       <div className="mx-auto max-w-5xl">
@@ -207,13 +187,12 @@ export function Projects() {
               Applied across all of these:
             </span>
             {processBadges.map((badge) => {
-              const Icon = getThemeIcon(badge.icon, isDark)
               return (
                 <span
                   key={badge.name}
                   className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs text-primary"
                 >
-                  <Icon className="h-3 w-3 shrink-0" />
+                  <ThemeIcon icon={badge.icon} className="h-3 w-3 shrink-0" />
                   {badge.name}
                 </span>
               )
@@ -255,13 +234,12 @@ export function Projects() {
                 <div className="flex flex-col gap-4">
                   <div className="flex flex-wrap gap-2">
                     {project.techBadges.map((tag) => {
-                      const Icon = tag.icon ? getThemeIcon(tag.icon, isDark) : null
                       return (
                         <span
                           key={tag.name}
                           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground"
                         >
-                          {Icon && <Icon className="h-3 w-3 shrink-0" />}
+                          {tag.icon && <ThemeIcon icon={tag.icon} className="h-3 w-3 shrink-0" />}
                           {tag.name}
                         </span>
                       )
