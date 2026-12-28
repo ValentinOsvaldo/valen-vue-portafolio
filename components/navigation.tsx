@@ -2,14 +2,10 @@
 
 import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
-import { Command, Download, Menu, Moon, Sun, X } from "lucide-react"
+import { Command, Download, Languages, Menu, Moon, Sun, X } from "lucide-react"
+import type { Dictionary, Locale } from "@/lib/i18n"
 
-const navLinks = [
-  { label: "Experience", href: "#experience" },
-  { label: "Stack", href: "#stack" },
-  { label: "Work", href: "#work" },
-  { label: "Connect", href: "#connect" },
-]
+const sections = ["experience", "stack", "work", "connect"] as const
 
 function ThemeIcon({ isDark, className }: { isDark: boolean; className: string }) {
   return (
@@ -28,7 +24,9 @@ function ThemeIcon({ isDark, className }: { isDark: boolean; className: string }
   )
 }
 
-export function Navigation() {
+export function Navigation({ lang, dict }: { lang: Locale; dict: Dictionary["nav"] }) {
+  const otherLang: Locale = lang === "en" ? "es" : "en"
+  const navLinks = sections.map((id) => ({ label: dict.links[id], href: `#${id}` }))
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { theme, resolvedTheme, setTheme } = useTheme()
@@ -72,11 +70,21 @@ export function Navigation() {
               {link.label}
             </a>
           ))}
+          <a
+            href={`/${otherLang}`}
+            hrefLang={otherLang}
+            lang={otherLang}
+            aria-label={`${otherLang.toUpperCase()}, ${dict.switchLanguage}`}
+            className="ml-2 flex h-8 items-center gap-1.5 rounded-md border border-border bg-secondary px-2.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground active:scale-[0.97]"
+          >
+            <Languages className="h-3.5 w-3.5" />
+            {otherLang.toUpperCase()}
+          </a>
           <button
             type="button"
             onClick={toggleTheme}
             className="ml-2 flex h-8 w-8 items-center justify-center rounded-md border border-border bg-secondary text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground active:scale-[0.97]"
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? dict.toLight : dict.toDark}
           >
             <ThemeIcon isDark={isDark} className="h-3.5 w-3.5" />
           </button>
@@ -86,7 +94,7 @@ export function Navigation() {
             className="ml-2 flex items-center gap-1.5 rounded-md border border-border bg-secondary px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground active:scale-[0.97]"
           >
             <Download className="h-3 w-3" />
-            <span>Resume</span>
+            <span>{dict.resume}</span>
           </a>
         </div>
 
@@ -94,7 +102,7 @@ export function Navigation() {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="relative flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.97] md:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-label={mobileOpen ? dict.closeMenu : dict.openMenu}
         >
           <Menu
             className={`absolute h-5 w-5 transition-[transform,opacity] duration-200 ease-out ${
@@ -134,8 +142,17 @@ export function Navigation() {
                 className="flex items-center gap-2 rounded-md px-3 py-2 font-mono text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.97]"
               >
                 <ThemeIcon isDark={isDark} className="h-4 w-4" />
-                <span>{isDark ? "Light mode" : "Dark mode"}</span>
+                <span>{isDark ? dict.lightMode : dict.darkMode}</span>
               </button>
+              <a
+                href={`/${otherLang}`}
+                hrefLang={otherLang}
+                lang={otherLang}
+                className="flex items-center gap-2 rounded-md px-3 py-2 font-mono text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground active:scale-[0.97]"
+              >
+                <Languages className="h-4 w-4" />
+                <span>{dict.switchLanguage}</span>
+              </a>
             </div>
           </div>
         </div>

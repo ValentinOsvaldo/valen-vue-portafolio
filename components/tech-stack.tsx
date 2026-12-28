@@ -2,6 +2,7 @@ import { Layout, Server, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { ThemeIcon, type ThemeAwareIcon } from '@/components/theme-icon';
+import type { Dictionary } from '@/lib/i18n';
 import {
   AmazonWebServicesDark,
   AmazonWebServicesLight,
@@ -41,14 +42,12 @@ type StackItem = {
 };
 
 type StackCategory = {
-  title: string;
   icon: LucideIcon;
   items: StackItem[];
 };
 
 const stackData: StackCategory[] = [
   {
-    title: 'Frontend',
     icon: Layout,
     items: [
       { name: 'React', icon: { dark: ReactDark, light: ReactLight } },
@@ -62,7 +61,6 @@ const stackData: StackCategory[] = [
     ],
   },
   {
-    title: 'Backend',
     icon: Server,
     items: [
       { name: 'NestJS', icon: NestJS },
@@ -74,7 +72,6 @@ const stackData: StackCategory[] = [
     ],
   },
   {
-    title: 'Tools & DevOps',
     icon: Wrench,
     items: [
       { name: 'Git', icon: Git },
@@ -90,29 +87,29 @@ const stackData: StackCategory[] = [
   },
 ];
 
-export function TechStack() {
+export function TechStack({ dict }: { dict: Dictionary['stack'] }) {
   return (
     <section id="stack" className="px-6 py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mb-12">
           <span className="font-mono text-xs uppercase tracking-widest text-primary">
-            Technologies
+            {dict.eyebrow}
           </span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
-            The Stack
+            {dict.title}
           </h2>
           <p className="mt-3 max-w-lg text-muted-foreground">
-            Tools and technologies I use to build reliable, scalable systems.
+            {dict.intro}
           </p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
           {stackData.map((category, categoryIndex) => (
-            <ScrollReveal key={category.title} index={categoryIndex}>
+            <ScrollReveal key={categoryIndex} index={categoryIndex}>
               <div className="mb-4 flex items-center gap-2">
                 <category.icon className="h-4 w-4 text-primary" />
                 <h3 className="font-mono text-sm font-medium uppercase tracking-wider text-foreground">
-                  {category.title}
+                  {dict.categories[categoryIndex]}
                 </h3>
               </div>
               <div className="flex flex-col gap-2">

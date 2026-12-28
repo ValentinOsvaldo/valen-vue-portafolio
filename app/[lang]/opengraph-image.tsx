@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og"
+import { locales } from "@/lib/i18n"
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }))
+}
 
 export const alt = "Osvaldo Valentin, Fullstack Engineer"
 export const size = { width: 1200, height: 630 }

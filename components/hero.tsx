@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ArrowDown, Circle } from "lucide-react"
+import type { Dictionary } from "@/lib/i18n"
 
 const terminalLines = [
   { prompt: true, text: "cat profile.json" },
@@ -14,7 +15,7 @@ const terminalLines = [
   { prompt: false, text: "}" },
 ]
 
-export function Hero() {
+export function Hero({ dict }: { dict: Dictionary["hero"] }) {
   const [visibleLines, setVisibleLines] = useState(0)
 
   useEffect(() => {
@@ -44,19 +45,18 @@ export function Hero() {
           <div className="mb-4 flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full bg-primary" />
             <span className="font-mono text-xs uppercase tracking-widest text-primary">
-              Available for work
+              {dict.available}
             </span>
           </div>
 
           <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Architecting
+            {dict.titleTop}
             <br />
-            <span className="text-primary">the Fullstack.</span>
+            <span className="text-primary">{dict.titleAccent}</span>
           </h1>
 
           <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Focused on building performant, scalable systems with clean
-            architecture. From pixel-perfect interfaces to resilient APIs.
+            {dict.intro}
           </p>
 
           <div className="mt-8 flex items-center gap-4">
@@ -64,14 +64,14 @@ export function Hero() {
               href="#work"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-mono text-sm font-medium text-primary-foreground transition-[filter,transform] duration-150 ease-out hover:brightness-110 active:scale-[0.97]"
             >
-              View Work
+              {dict.viewWork}
               <ArrowDown className="h-4 w-4" />
             </a>
             <a
               href="#connect"
               className="inline-flex items-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-mono text-sm text-foreground transition-[background-color,transform] duration-150 ease-out hover:bg-border active:scale-[0.97]"
             >
-              Get in Touch
+              {dict.getInTouch}
             </a>
           </div>
         </div>
