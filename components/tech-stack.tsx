@@ -1,10 +1,7 @@
-'use client';
-
-import type { SVGProps } from 'react';
-import { useTheme } from 'next-themes';
 import { Layout, Server, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ScrollReveal } from '@/components/scroll-reveal';
+import { ThemeIcon, type ThemeAwareIcon } from '@/components/theme-icon';
 import {
   AmazonWebServicesDark,
   AmazonWebServicesLight,
@@ -37,11 +34,6 @@ import {
   Vitest,
   Vue,
 } from '@ridemountainpig/svgl-react';
-
-/** SVGL components: (props: SVGProps<SVGSVGElement>) => JSX.Element */
-type SvglIcon = (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
-
-type ThemeAwareIcon = SvglIcon | { dark: SvglIcon; light: SvglIcon };
 
 type StackItem = {
   name: string;
@@ -98,15 +90,7 @@ const stackData: StackCategory[] = [
   },
 ];
 
-function getThemeIcon(icon: ThemeAwareIcon, isDark: boolean): SvglIcon {
-  if (typeof icon === 'function') return icon;
-  return isDark ? icon.dark : icon.light;
-}
-
 export function TechStack() {
-  const { resolvedTheme } = useTheme();
-  const isDark = (resolvedTheme ?? 'dark') === 'dark';
-
   return (
     <section id="stack" className="px-6 py-24">
       <div className="mx-auto max-w-5xl">
@@ -133,14 +117,13 @@ export function TechStack() {
               </div>
               <div className="flex flex-col gap-2">
                 {category.items.map((item) => {
-                  const Icon = getThemeIcon(item.icon, isDark);
                   return (
                   <div
                     key={item.name}
                     className="hover-glow group flex items-center gap-3 rounded-lg border border-border bg-card p-3 transition-[border-color,background-color] duration-200 ease-out hover:border-primary/30 hover:bg-secondary"
                   >
                     <div className="flex h-8 w-8 items-center justify-center rounded-md bg-secondary text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
-                      <Icon className="h-4 w-4" />
+                      <ThemeIcon icon={item.icon} className="h-4 w-4" />
                     </div>
                     <span className="font-mono text-sm text-muted-foreground transition-colors group-hover:text-foreground">
                       {item.name}

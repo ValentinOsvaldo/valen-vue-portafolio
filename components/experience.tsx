@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState, type SVGProps } from "react"
-import { useTheme } from "next-themes"
+import { useEffect, useRef, useState } from "react"
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { ThemeIcon, type ThemeAwareIcon } from "@/components/theme-icon"
 import {
   ClaudeAI,
   CSS,
@@ -29,19 +29,9 @@ import {
 import { Briefcase, Code, Rocket } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-/** SVGL components: (props: SVGProps<SVGSVGElement>) => JSX.Element */
-type SvglIcon = (props: SVGProps<SVGSVGElement>) => React.JSX.Element
-
-type ThemeAwareIcon = SvglIcon | { dark: SvglIcon; light: SvglIcon }
-
 type ExperienceTag = {
   name: string
   icon?: ThemeAwareIcon
-}
-
-function getThemeIcon(icon: ThemeAwareIcon, isDark: boolean): SvglIcon {
-  if (typeof icon === "function") return icon
-  return isDark ? icon.dark : icon.light
 }
 
 type ExperienceItem = {
@@ -121,8 +111,6 @@ const experiences: ExperienceItem[] = [
 ]
 
 export function Experience() {
-  const { resolvedTheme } = useTheme()
-  const isDark = (resolvedTheme ?? "dark") === "dark"
   const lineRef = useRef<HTMLDivElement>(null)
   const [lineVisible, setLineVisible] = useState(false)
 
@@ -193,13 +181,12 @@ export function Experience() {
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {exp.tags.map((tag) => {
-                      const Icon = tag.icon ? getThemeIcon(tag.icon, isDark) : null
                       return (
                         <span
                           key={tag.name}
                           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-1 font-mono text-xs text-muted-foreground"
                         >
-                          {Icon && <Icon className="h-3 w-3 shrink-0" />}
+                          {tag.icon && <ThemeIcon icon={tag.icon} className="h-3 w-3 shrink-0" />}
                           {tag.name}
                         </span>
                       )
